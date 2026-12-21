@@ -19,7 +19,8 @@ macOS and Linux only: saving needs `sh`.
    keys set up as for the command line.
 2. Download the `.oiplugin` file from the latest
    [release](https://github.com/delputnam/openidea-sops/releases).
-3. In OpenIDEA: **Settings › Plugins › Install Plugin from Disk…** and pick the file.
+3. In OpenIDEA: **Settings › Plugins**, open the gear menu, choose
+   **Install Plugin from Package File…** and pick the file.
 4. Approve the permissions. The package is unsigned, so OpenIDEA shows a warning.
 5. Open a SOPS-encrypted file in a trusted project and click the unlock button.
 
