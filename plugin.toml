@@ -1,0 +1,41 @@
+id = "del.sops"
+name = "SOPS"
+version = "0.1.0"
+description = "Edit SOPS-encrypted files as plaintext; saving re-encrypts them in place."
+authors = ["Del Putnam"]
+categories = ["tools"]
+# Document sessions need API 1.24.
+engines.openidea = "^1.24"
+wasm = "dist/plugin.wasm"
+# Wakes the plugin to check each focused file for SOPS metadata.
+activation = ["on-event:editor-focused", "on-event:file-opened", "on-event:file-saved"]
+
+[capabilities]
+required = ["editor.read", "events", "process:sops", "storage"]
+
+[capabilities.reasons]
+"process:sops" = "Runs your local sops binary to decrypt a file and to re-encrypt it when you save."
+"storage" = "Remembers which encrypted file each decrypted tab belongs to."
+"editor.read" = "Reads the active file to find its path and check whether it is SOPS-encrypted."
+"events" = "Follows which file is focused, to show the Decrypt button on encrypted files."
+
+[[contributes.commands]]
+id = "edit"
+title = "SOPS: Edit Decrypted"
+category = "SOPS"
+icon = "icons/unlock.svg"
+
+[[contributes.menus]]
+menu = "editor.title"
+command = "edit"
+when = "plugin.del.sops.encrypted"
+
+[[contributes.menus]]
+menu = "editor.context"
+command = "edit"
+when = "plugin.del.sops.encrypted"
+
+# Keeps the decrypted tab out of the IDE's saved editor session.
+[contributes.documentSessions]
+loadAction = "load"
+closeAction = "close"
